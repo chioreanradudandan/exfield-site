@@ -96,14 +96,16 @@
     }
     .store { display: block; }
     .store img { display: block; width: auto; height: 3rem; }
-    .goals { margin-top: 72px; max-width: 26rem; text-align: center; }
-    .goals h2 {
+    .intro { margin-top: 72px; max-width: 26rem; text-align: center; }
+    .intro h2 {
       font-size: 1.1rem;
       letter-spacing: 0.12em;
       font-weight: 800;
       text-transform: uppercase;
     }
-    .goals + .screens { margin-top: 32px; }
+    .intro + .screens { margin-top: 32px; }
+    /* Two screenshots, each as wide as one in a row of three. */
+    .screens.pair { max-width: 41rem; }
     footer { margin-top: 56px; font-size: 0.8rem; }
     footer a { color: var(--label-secondary); }
   </style>
@@ -152,7 +154,29 @@
       <figcaption>The whole year at a glance.</figcaption>
     </figure>
   </section>
-  <div class="goals">
+  <div class="intro">
+    <h2 id="skips">Skip a day, keep the chain</h2>
+    <p class="tag">Can't do it today? Hold the day to skip it. A daily habit
+      can allow one or two skips in a row, and the chain carries on
+      across them.</p>
+  </div>
+  <section class="screens pair" aria-labelledby="skips">
+    <figure>
+      <picture>
+        <source srcset="img/skip-settings-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/skip-settings-light.png" width="603" height="1311" alt="The Journal habit's settings: every day, with Skips in a row set to 1 and the hint: Long-press a day to skip it.">
+      </picture>
+      <figcaption>You set the limit.</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source srcset="img/skip-wall-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/skip-wall-light.png" width="603" height="1311" alt="The Journal habit's wall calendar for August: the 6th and the 15th are skipped, each struck with a dash, and the 31-day chain runs across both.">
+      </picture>
+      <figcaption>A dash, not a break.</figcaption>
+    </figure>
+  </section>
+  <div class="intro">
     <h2 id="goals">Not every habit is daily</h2>
     <p class="tag">Set a goal like 3× a week or 4× a month, and the chain
       counts every week or month you meet it.</p>
