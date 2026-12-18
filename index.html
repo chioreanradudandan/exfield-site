@@ -10,25 +10,25 @@
   <meta name="description" content="Don't break the chain. A wall-calendar habit tracker for iOS and Android: one red X per day, your chain and record, the whole year at a glance — all data on your device.">
   <style>
     :root {
-      --paper: #FAF6EF;
-      --ink: #2B2A27;
-      --ink-faded: #9B968C;
+      --ground: #FFFFFF;
+      --label: #000000;
+      --label-secondary: #6C6C70;
       --marker: #CC2F26;
-      --grid: #D9D2C4;
+      --separator: #D8D8DC;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --paper: #201D18;
-        --ink: #EAE4D8;
-        --ink-faded: #8F887A;
-        --marker: #E0473C;
-        --grid: #3C372E;
+        --ground: #000000;
+        --label: #FFFFFF;
+        --label-secondary: #A1A1A6;
+        --marker: #E65347;
+        --separator: #38383A;
       }
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--ground);
+      color: var(--label);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       display: flex;
@@ -52,7 +52,7 @@
       width: 100%;
       height: auto;
       border-radius: 9.5%/4.4%;
-      border: 1.5px solid var(--grid);
+      border: 1.5px solid var(--separator);
     }
     .screens figcaption {
       margin-top: 14px;
@@ -60,7 +60,7 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--ink-faded);
+      color: var(--label-secondary);
     }
     /* The app's marker X (app/lib/ui/marker_x.dart, seed 6): two
        jittered cubic strokes, round felt-tip caps, the second pass a
@@ -82,7 +82,7 @@
       font-weight: 800;
       text-transform: uppercase;
     }
-    .tag { margin-top: 10px; color: var(--ink-faded); font-size: 1rem; line-height: 1.5; }
+    .tag { margin-top: 10px; color: var(--label-secondary); font-size: 1rem; line-height: 1.5; }
     /* Apple's and Google's official badges; their artwork carries its own
        shape and border, so the links only size them. Both share one
        height (Apple's minimum is 40px; Google's must be no smaller than
@@ -96,16 +96,18 @@
     }
     .store { display: block; }
     .store img { display: block; width: auto; height: 3rem; }
-    .goals { margin-top: 72px; max-width: 26rem; text-align: center; }
-    .goals h2 {
+    .intro { margin-top: 72px; max-width: 26rem; text-align: center; }
+    .intro h2 {
       font-size: 1.1rem;
       letter-spacing: 0.12em;
       font-weight: 800;
       text-transform: uppercase;
     }
-    .goals + .screens { margin-top: 32px; }
+    .intro + .screens { margin-top: 32px; }
+    /* Two screenshots, each as wide as one in a row of three. */
+    .screens.pair { max-width: 41rem; }
     footer { margin-top: 56px; font-size: 0.8rem; }
-    footer a { color: var(--ink-faded); }
+    footer a { color: var(--label-secondary); }
   </style>
 </head>
 <body>
@@ -133,26 +135,48 @@
     <figure>
       <picture>
         <source srcset="img/home-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="img/home-light.png" width="603" height="1311" alt="The habits list: three habits, each with today's X circle, its chain length and this month's progress stroke.">
+        <img src="img/home-light.png" width="603" height="1311" alt="The home screen: the Morning run habit's wall calendar for August, a red X on every marked day, one skipped day struck with a dash, a 16-day chain, a 37-day record and 22 of 24 days this month.">
       </picture>
       <figcaption>One tap. One red X.</figcaption>
     </figure>
     <figure>
       <picture>
-        <source srcset="img/calendar-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="img/calendar-light.png" width="603" height="1311" alt="A habit's wall calendar for August with a 16-day chain of red X-es, plus current chain, record chain and month and year progress.">
+        <source srcset="img/habits-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/habits-light.png" width="603" height="1311" alt="The habits sheet: habits in one list, each with its chain length and today's X in its own marker color, or an empty circle if today isn't marked yet.">
       </picture>
-      <figcaption>Your chain, your record.</figcaption>
+      <figcaption>All your habits in one list.</figcaption>
     </figure>
     <figure>
       <picture>
         <source srcset="img/year-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="img/year-light.png" width="603" height="1311" alt="The year at a glance: twelve mini months with every marked day X-ed.">
+        <img src="img/year-light.png" width="603" height="1311" alt="The year at a glance: twelve small calendars with every marked day X-ed, plus the year's X count, longest chain and best month.">
       </picture>
       <figcaption>The whole year at a glance.</figcaption>
     </figure>
   </section>
-  <div class="goals">
+  <div class="intro">
+    <h2 id="skips">Skip a day, keep the chain</h2>
+    <p class="tag">Can't do it today? Hold the day to skip it. A daily habit
+      can allow one or two skips in a row, and the chain carries on
+      across them.</p>
+  </div>
+  <section class="screens pair" aria-labelledby="skips">
+    <figure>
+      <picture>
+        <source srcset="img/skip-settings-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/skip-settings-light.png" width="603" height="1311" alt="The Journal habit's settings: every day, with Skips in a row set to 1 and the hint: Long-press a day to skip it.">
+      </picture>
+      <figcaption>You set the limit.</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source srcset="img/skip-wall-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/skip-wall-light.png" width="603" height="1311" alt="The Journal habit's wall calendar for August: the 6th and the 15th are skipped, each struck with a dash, and the 31-day chain runs across both.">
+      </picture>
+      <figcaption>A dash, not a break.</figcaption>
+    </figure>
+  </section>
+  <div class="intro">
     <h2 id="goals">Not every habit is daily</h2>
     <p class="tag">Set a goal like 3× a week or 4× a month, and the chain
       counts every week or month you meet it.</p>
@@ -175,7 +199,7 @@
     <figure>
       <picture>
         <source srcset="img/monthly-year-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="img/monthly-year-light.png" width="603" height="1311" alt="A Call home habit with a 4× a month goal: a checked ring beside every month but April, whose ring is half full and faded.">
+        <img src="img/monthly-year-light.png" width="603" height="1311" alt="A Call home habit with a 4× a month goal: a checked ring beside every month so far but April, whose ring is half full and faded.">
       </picture>
       <figcaption>Or four times a month.</figcaption>
     </figure>
